@@ -683,17 +683,25 @@ const L=(cat,q,source,answers)=>({cat,q,source,answers});
 const westGermany=['West Germany','Allemagne de l’Ouest','RFA','Alemania Occidental','RFA'];
 const listDays=[
  [ // Jour 1 : nouvelle série du 2026-12-01 (l'ancienne est passée en Jour 9)
-  L('Pop culture',["Name the four houses of Hogwarts in Harry Potter.","Cite les quatre maisons de Poudlard dans Harry Potter.","Nombra las cuatro casas de Hogwarts en Harry Potter."],'https://en.wikipedia.org/wiki/Hogwarts',[
-   [['Gryffindor','Gryffondor','Gryffindor'],1],[['Slytherin','Serpentard','Slytherin'],1],[['Hufflepuff','Poufsouffle','Hufflepuff'],2],[['Ravenclaw','Serdaigle','Ravenclaw'],2]]),
-  L('Music',["Name the four members of the Beatles’ classic line-up.","Cite les quatre membres de la formation classique des Beatles.","Nombra a los cuatro miembros de la formación clásica de los Beatles."],'https://en.wikipedia.org/wiki/The_Beatles',[
-   [['John Lennon'],1,'Lennon','John'],[['Paul McCartney'],1,'McCartney','Paul'],[['Ringo Starr'],2,'Ringo','Starr'],[['George Harrison'],3,'Harrison','George']]),
-  L('Science',["Name the seven colours of the rainbow, as listed by Newton.","Cite les sept couleurs de l’arc-en-ciel, telles que Newton les a nommées.","Nombra los siete colores del arcoíris, tal como los enumeró Newton."],'https://en.wikipedia.org/wiki/ROYGBIV',[
-   [['Red','Rouge','Rojo'],1],[['Orange','Orange','Naranja'],1],[['Yellow','Jaune','Amarillo'],1],[['Green','Vert','Verde'],1],[['Blue','Bleu','Azul'],1],[['Violet','Violet','Violeta'],2,'Purple','Mauve','Morado'],[['Indigo','Indigo','Índigo'],3,'Añil']]),
-  L('Geography',["Name the countries that share a land border with metropolitan France.","Cite les pays qui partagent une frontière terrestre avec la France métropolitaine.","Nombra los países que comparten frontera terrestre con la Francia metropolitana."],'https://en.wikipedia.org/wiki/Borders_of_France',[
-   ['@Spain',1],['@Italy',1],['@Belgium',1],['@Germany',1],['@Switzerland',1],['@Luxembourg',2],['@Andorra',3],['@Monaco',3]]),
-  L('Sport',["Name the countries that won the men’s UEFA European Championship from 1960 to 2024.","Cite les pays qui ont remporté le Championnat d’Europe masculin de l’UEFA de 1960 à 2024.","Nombra los países que ganaron la Eurocopa masculina de la UEFA de 1960 a 2024."],'https://en.wikipedia.org/wiki/UEFA_European_Championship',[
-   ['@Spain',1],['@France',1],['@Italy',1],['@Germany',1,...westGermany],['@Portugal',2],['@Netherlands',3,'Holland','Hollande','Holanda'],['@Greece',3],['@Denmark',4],
-   [['Czechoslovakia','Tchécoslovaquie','Checoslovaquia'],5],[['Soviet Union','URSS','URSS'],5,'USSR','Union soviétique','Unión Soviética']])
+  L('Geography',["Name the 27 member countries of the European Union.","Cite les 27 pays membres de l’Union européenne.","Nombra los 27 países miembros de la Unión Europea."],'https://en.wikipedia.org/wiki/Member_state_of_the_European_Union',[
+   ['@France',1],['@Germany',1],['@Italy',1],['@Spain',1],['@Belgium',1],['@Portugal',2],['@Netherlands',2,'Holland','Hollande','Holanda'],['@Luxembourg',2],['@Greece',2],['@Austria',2],['@Poland',2],['@Sweden',2],['@Denmark',2],
+   ['@Ireland',3],['@Finland',3],['@Czechia',3,'Czech Republic','République tchèque','Tchéquie','República Checa','Chequia'],['@Hungary',3],['@Romania',3],['@Croatia',3],['@Bulgaria',3],
+   ['@Slovakia',4],['@Slovenia',4],['@Estonia',4],['@Latvia',4],['@Lithuania',4],['@Malta',4],['@Cyprus',5]]),
+  L('Film',["Name Christopher Nolan’s feature films, from Following (1998) to Oppenheimer (2023).","Cite les longs métrages de Christopher Nolan, de Following (1998) à Oppenheimer (2023).","Nombra los largometrajes de Christopher Nolan, de Following (1998) a Oppenheimer (2023)."],'https://en.wikipedia.org/wiki/Christopher_Nolan_filmography',[
+   [['Inception','Inception','Origen'],1],[['Interstellar'],1],[['Oppenheimer'],1],[['The Dark Knight','The Dark Knight : Le Chevalier noir','El caballero oscuro'],1,'Dark Knight','Chevalier noir','Le Chevalier noir','Caballero oscuro'],
+   [['Batman Begins'],2],[['The Dark Knight Rises','The Dark Knight Rises','El caballero oscuro: La leyenda renace'],2,'Dark Knight Rises','La leyenda renace'],[['Dunkirk','Dunkerque','Dunkerque'],2],[['Tenet'],2],
+   [['The Prestige','Le Prestige','El truco final'],3,'Prestige','Truco final'],[['Memento'],3],[['Insomnia'],4],[['Following'],5]]),
+  L('Science',["Name the chemical elements whose symbol is a single letter (name or symbol).","Cite les éléments chimiques dont le symbole tient en une seule lettre (nom ou symbole).","Nombra los elementos químicos cuyo símbolo es una sola letra (nombre o símbolo)."],'https://en.wikipedia.org/wiki/List_of_chemical_elements',[
+   [['Hydrogen','Hydrogène','Hidrógeno'],1,'H'],[['Oxygen','Oxygène','Oxígeno'],1,'O'],[['Carbon','Carbone','Carbono'],1,'C'],[['Nitrogen','Azote','Nitrógeno'],2,'N','Nitrogène'],[['Sulfur','Soufre','Azufre'],2,'S','Sulphur'],
+   [['Fluorine','Fluor','Flúor'],3,'F'],[['Phosphorus','Phosphore','Fósforo'],3,'P'],[['Potassium','Potassium','Potasio'],3,'K'],[['Iodine','Iode','Yodo'],3,'I'],[['Uranium','Uranium','Uranio'],3,'U'],
+   [['Boron','Bore','Boro'],4,'B'],[['Tungsten','Tungstène','Wolframio'],4,'W','Wolfram'],[['Vanadium','Vanadium','Vanadio'],5,'V'],[['Yttrium','Yttrium','Itrio'],5,'Y']]),
+  L('Geography',["Name the 13 regions of metropolitan France.","Cite les 13 régions de France métropolitaine.","Nombra las 13 regiones de la Francia metropolitana."],'https://en.wikipedia.org/wiki/Regions_of_France',[
+   [['Île-de-France'],1,'IDF'],[['Brittany','Bretagne','Bretaña'],1],[['Normandy','Normandie','Normandía'],1],[['Corsica','Corse','Córcega'],2],[['Occitanie'],2,'Occitania'],[['Nouvelle-Aquitaine'],2,'Aquitaine'],
+   [['Provence-Alpes-Côte d’Azur'],2,'PACA','Provence','Région Sud','Côte d’Azur'],[['Hauts-de-France'],2],[['Grand Est'],2],[['Auvergne-Rhône-Alpes'],2,'AURA','Auvergne','Rhône-Alpes'],
+   [['Pays de la Loire'],3],[['Bourgogne-Franche-Comté'],3,'Bourgogne','Franche-Comté','Burgundy','Borgoña'],[['Centre-Val de Loire'],4,'Centre']]),
+  L('Pop culture',["Name the 12 signs of the zodiac.","Cite les 12 signes du zodiaque.","Nombra los 12 signos del zodiaco."],'https://en.wikipedia.org/wiki/Astrological_sign',[
+   [['Leo','Lion','Leo'],1],[['Scorpio','Scorpion','Escorpio'],1],[['Aries','Bélier','Aries'],1],[['Taurus','Taureau','Tauro'],1],[['Gemini','Gémeaux','Géminis'],2,'Gémeau'],[['Cancer','Cancer','Cáncer'],2],
+   [['Virgo','Vierge','Virgo'],2],[['Libra','Balance','Libra'],2],[['Pisces','Poissons','Piscis'],2,'Poisson'],[['Aquarius','Verseau','Acuario'],3],[['Sagittarius','Sagittaire','Sagitario'],3],[['Capricorn','Capricorne','Capricornio'],3]])
  ],
  [ // Jour 2
   L('History',["Name the Seven Wonders of the Ancient World.","Cite les Sept Merveilles du monde antique.","Nombra las siete maravillas del mundo antiguo."],'https://en.wikipedia.org/wiki/Seven_Wonders_of_the_Ancient_World',[

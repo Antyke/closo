@@ -682,17 +682,18 @@ const listSeconds=30;
 const L=(cat,q,source,answers)=>({cat,q,source,answers});
 const westGermany=['West Germany','Allemagne de l’Ouest','RFA','Alemania Occidental','RFA'];
 const listDays=[
- [ // Jour 1
-  L('Film',["Name the actors who have played James Bond in the official Eon film series.","Cite les acteurs qui ont incarné James Bond dans la série officielle des films Eon.","Nombra a los actores que han interpretado a James Bond en la serie oficial de películas de Eon."],'https://en.wikipedia.org/wiki/James_Bond_in_film',[
-   [['Sean Connery'],1,'Connery'],[['Daniel Craig'],1,'Craig'],[['Roger Moore'],2,'Moore'],[['Pierce Brosnan'],2,'Brosnan'],[['Timothy Dalton'],4,'Dalton'],[['George Lazenby'],5,'Lazenby']]),
-  L('Geography',["Name the countries that share a land border with Germany.","Cite les pays qui partagent une frontière terrestre avec l’Allemagne.","Nombra los países que comparten frontera terrestre con Alemania."],'https://en.wikipedia.org/wiki/Borders_of_Germany',[
-   ['@France',1],['@Switzerland',2],['@Austria',2],['@Poland',2],['@Belgium',2],['@Netherlands',3,'Holland','Hollande','Holanda','Pays-Bas','Países Bajos'],['@Czechia',3,'Czech Republic','République tchèque','Tchéquie','República Checa','Chequia'],['@Denmark',4],['@Luxembourg',4]]),
-  L('Video games',["Name the playable drivers in the original Mario Kart 64.","Cite les pilotes jouables du Mario Kart 64 original.","Nombra a los pilotos jugables del Mario Kart 64 original."],'https://en.wikipedia.org/wiki/Mario_Kart_64',[
-   [['Mario'],1],[['Luigi'],1],[['Peach'],2,'Princess Peach','Princesse Peach','Princesa Peach'],[['Bowser'],2],[['Yoshi'],2],[['Toad'],3],[['Donkey Kong'],3,'DK','Donkey'],[['Wario'],4]]),
-  L('Nature',["Name the living species of big cats in the genus Panthera.","Cite les espèces actuelles de grands félins du genre Panthera.","Nombra las especies actuales de grandes felinos del género Panthera."],'https://en.wikipedia.org/wiki/Panthera',[
-   [['Lion','Lion','León'],1],[['Tiger','Tigre','Tigre'],1],[['Leopard','Léopard','Leopardo'],2],[['Jaguar','Jaguar','Jaguar'],2],[['Snow leopard','Panthère des neiges','Leopardo de las nieves'],4,'Once','Irbis']]),
-  L('Sport',["Name the countries that won the men’s FIFA World Cup from 1930 to 2022.","Cite les pays qui ont remporté la Coupe du monde masculine de la FIFA de 1930 à 2022.","Nombra los países que ganaron el Mundial masculino de la FIFA de 1930 a 2022."],'https://en.wikipedia.org/wiki/FIFA_World_Cup',[
-   ['@Brazil',1],['@Germany',1,...westGermany],['@Argentina',1],['@France',1],['@Italy',2],['@Spain',2],[['England','Angleterre','Inglaterra'],3],['@Uruguay',4]])
+ [ // Jour 1 : nouvelle série du 2026-12-01 (l'ancienne est passée en Jour 9)
+  L('Pop culture',["Name the four houses of Hogwarts in Harry Potter.","Cite les quatre maisons de Poudlard dans Harry Potter.","Nombra las cuatro casas de Hogwarts en Harry Potter."],'https://en.wikipedia.org/wiki/Hogwarts',[
+   [['Gryffindor','Gryffondor','Gryffindor'],1],[['Slytherin','Serpentard','Slytherin'],1],[['Hufflepuff','Poufsouffle','Hufflepuff'],2],[['Ravenclaw','Serdaigle','Ravenclaw'],2]]),
+  L('Music',["Name the four members of the Beatles’ classic line-up.","Cite les quatre membres de la formation classique des Beatles.","Nombra a los cuatro miembros de la formación clásica de los Beatles."],'https://en.wikipedia.org/wiki/The_Beatles',[
+   [['John Lennon'],1,'Lennon','John'],[['Paul McCartney'],1,'McCartney','Paul'],[['Ringo Starr'],2,'Ringo','Starr'],[['George Harrison'],3,'Harrison','George']]),
+  L('Science',["Name the seven colours of the rainbow, as listed by Newton.","Cite les sept couleurs de l’arc-en-ciel, telles que Newton les a nommées.","Nombra los siete colores del arcoíris, tal como los enumeró Newton."],'https://en.wikipedia.org/wiki/ROYGBIV',[
+   [['Red','Rouge','Rojo'],1],[['Orange','Orange','Naranja'],1],[['Yellow','Jaune','Amarillo'],1],[['Green','Vert','Verde'],1],[['Blue','Bleu','Azul'],1],[['Violet','Violet','Violeta'],2,'Purple','Mauve','Morado'],[['Indigo','Indigo','Índigo'],3,'Añil']]),
+  L('Geography',["Name the countries that share a land border with metropolitan France.","Cite les pays qui partagent une frontière terrestre avec la France métropolitaine.","Nombra los países que comparten frontera terrestre con la Francia metropolitana."],'https://en.wikipedia.org/wiki/Borders_of_France',[
+   ['@Spain',1],['@Italy',1],['@Belgium',1],['@Germany',1],['@Switzerland',1],['@Luxembourg',2],['@Andorra',3],['@Monaco',3]]),
+  L('Sport',["Name the countries that won the men’s UEFA European Championship from 1960 to 2024.","Cite les pays qui ont remporté le Championnat d’Europe masculin de l’UEFA de 1960 à 2024.","Nombra los países que ganaron la Eurocopa masculina de la UEFA de 1960 a 2024."],'https://en.wikipedia.org/wiki/UEFA_European_Championship',[
+   ['@Spain',1],['@France',1],['@Italy',1],['@Germany',1,...westGermany],['@Portugal',2],['@Netherlands',3,'Holland','Hollande','Holanda'],['@Greece',3],['@Denmark',4],
+   [['Czechoslovakia','Tchécoslovaquie','Checoslovaquia'],5],[['Soviet Union','URSS','URSS'],5,'USSR','Union soviétique','Unión Soviética']])
  ],
  [ // Jour 2
   L('History',["Name the Seven Wonders of the Ancient World.","Cite les Sept Merveilles du monde antique.","Nombra las siete maravillas del mundo antiguo."],'https://en.wikipedia.org/wiki/Seven_Wonders_of_the_Ancient_World',[
@@ -793,6 +794,18 @@ const listDays=[
    ['@Sweden',1],['@Norway',1],['@Denmark',2],['@Finland',2],['@Iceland',3]]),
   L('Sport',["Name the four tennis Grand Slam tournaments.","Cite les quatre tournois du Grand Chelem de tennis.","Nombra los cuatro torneos de Grand Slam de tenis."],'https://en.wikipedia.org/wiki/Grand_Slam_(tennis)',[
    [['Wimbledon'],1],[['Roland-Garros'],1,'French Open','Internationaux de France','Abierto de Francia','Roland Garros'],[['US Open'],2,'Open des États-Unis','Abierto de Estados Unidos','US Open'],[['Australian Open'],3,'Open d’Australie','Abierto de Australia']])
+ ],
+ [ // Jour 9 : ancienne série du 1er décembre, déplacée en fin de cycle
+  L('Film',["Name the actors who have played James Bond in the official Eon film series.","Cite les acteurs qui ont incarné James Bond dans la série officielle des films Eon.","Nombra a los actores que han interpretado a James Bond en la serie oficial de películas de Eon."],'https://en.wikipedia.org/wiki/James_Bond_in_film',[
+   [['Sean Connery'],1,'Connery'],[['Daniel Craig'],1,'Craig'],[['Roger Moore'],2,'Moore'],[['Pierce Brosnan'],2,'Brosnan'],[['Timothy Dalton'],4,'Dalton'],[['George Lazenby'],5,'Lazenby']]),
+  L('Geography',["Name the countries that share a land border with Germany.","Cite les pays qui partagent une frontière terrestre avec l’Allemagne.","Nombra los países que comparten frontera terrestre con Alemania."],'https://en.wikipedia.org/wiki/Borders_of_Germany',[
+   ['@France',1],['@Switzerland',2],['@Austria',2],['@Poland',2],['@Belgium',2],['@Netherlands',3,'Holland','Hollande','Holanda','Pays-Bas','Países Bajos'],['@Czechia',3,'Czech Republic','République tchèque','Tchéquie','República Checa','Chequia'],['@Denmark',4],['@Luxembourg',4]]),
+  L('Video games',["Name the playable drivers in the original Mario Kart 64.","Cite les pilotes jouables du Mario Kart 64 original.","Nombra a los pilotos jugables del Mario Kart 64 original."],'https://en.wikipedia.org/wiki/Mario_Kart_64',[
+   [['Mario'],1],[['Luigi'],1],[['Peach'],2,'Princess Peach','Princesse Peach','Princesa Peach'],[['Bowser'],2],[['Yoshi'],2],[['Toad'],3],[['Donkey Kong'],3,'DK','Donkey'],[['Wario'],4]]),
+  L('Nature',["Name the living species of big cats in the genus Panthera.","Cite les espèces actuelles de grands félins du genre Panthera.","Nombra las especies actuales de grandes felinos del género Panthera."],'https://en.wikipedia.org/wiki/Panthera',[
+   [['Lion','Lion','León'],1],[['Tiger','Tigre','Tigre'],1],[['Leopard','Léopard','Leopardo'],2],[['Jaguar','Jaguar','Jaguar'],2],[['Snow leopard','Panthère des neiges','Leopardo de las nieves'],4,'Once','Irbis']]),
+  L('Sport',["Name the countries that won the men’s FIFA World Cup from 1930 to 2022.","Cite les pays qui ont remporté la Coupe du monde masculine de la FIFA de 1930 à 2022.","Nombra los países que ganaron el Mundial masculino de la FIFA de 1930 a 2022."],'https://en.wikipedia.org/wiki/FIFA_World_Cup',[
+   ['@Brazil',1],['@Germany',1,...westGermany],['@Argentina',1],['@France',1],['@Italy',2],['@Spain',2],[['England','Angleterre','Inglaterra'],3],['@Uruguay',4]])
  ]
 ];
 </script><script>const vehicles=[

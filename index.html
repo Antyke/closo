@@ -39,6 +39,26 @@ body[data-view=question] main>h1{order:1;margin:0;padding:13px 18px 18px;backgro
 #round-timer{display:grid;place-items:center;min-width:49px;background:#151b2b;border:2px solid #59687e;color:#bce9de;font-weight:bold;font-variant-numeric:tabular-nums}
 #round-timer.urgent{color:#ffc0a8;border-color:#dc887e}
 .time-bar{position:absolute;bottom:0;left:0;right:0;height:3px;background:#9fd8cf;transform-origin:left;pointer-events:none}
+/* Manche « liste » : la barre passe du vert au rouge, puis tout tremble dans les dernières secondes. */
+.list-dock #round-timer{position:relative;color:var(--clock,#bce9de);border-color:var(--clock,#59687e);transition:color .3s,border-color .3s}
+.list-dock .time-bar{background:var(--clock,#9fd8cf);height:4px;transition:height .3s}
+.list-dock[data-urgency=hot] .time-bar{height:6px}
+.list-dock[data-urgency=panic] .time-bar{height:8px;box-shadow:0 0 10px var(--clock)}
+.list-dock[data-urgency=panic]{animation:dock-panic 1s ease-in-out infinite}
+@keyframes dock-panic{50%{box-shadow:0 0 0 3px #f58b8799,4px 5px #15172bb0}}
+:root:not([data-motion=reduced]) .list-dock[data-urgency=hot] #round-timer{animation:clock-shake .5s infinite}
+:root:not([data-motion=reduced]) .list-dock[data-urgency=panic] #round-timer{animation:clock-shake .22s infinite}
+:root:not([data-motion=reduced]) .list-dock[data-urgency=panic] .answer-field{animation:field-shake .3s infinite}
+@keyframes clock-shake{25%{transform:translate(-1px,1px) rotate(-3deg)}50%{transform:translate(1px,-1px) rotate(2deg)}75%{transform:translate(-1px,0) rotate(-1deg)}}
+@keyframes field-shake{25%{transform:translateX(-1.5px)}75%{transform:translateX(1.5px)}}
+.list-dock #round-timer.tick{animation:clock-tick .3s cubic-bezier(.2,1.8,.4,1)}
+@keyframes clock-tick{40%{transform:scale(1.3)}}
+.list-dock #round-timer.bonus{animation:clock-bonus .6s cubic-bezier(.2,1.8,.4,1);color:#88d8bf;border-color:#88d8bf;box-shadow:0 0 14px #88d8bfaa}
+@keyframes clock-bonus{30%{transform:scale(1.45) rotate(-6deg)}60%{transform:scale(.92) rotate(3deg)}}
+.list-dock .time-bar.bonus{animation:bar-bonus .6s}
+@keyframes bar-bonus{0%,60%{background:#fff;box-shadow:0 0 12px #88d8bf}}
+.time-bonus{position:absolute;left:50%;bottom:100%;color:#88d8bf;font-size:1.25rem;font-weight:900;white-space:nowrap;text-shadow:2px 2px #10121c;pointer-events:none;animation:time-bonus 1.2s ease-out both}
+@keyframes time-bonus{0%{transform:translate(-50%,40%) scale(.4);opacity:0}20%{transform:translate(-50%,-30%) scale(1.4);opacity:1}100%{transform:translate(-50%,-180%) scale(1);opacity:0}}
 .dock-tools{display:flex;justify-content:flex-end;gap:8px;margin-top:8px}
 .dock-tools button{box-shadow:none;background:#31394f;color:#f7e7db;border:1px solid #626a84;font-size:.85rem;padding:3px 9px}
 #feedback:not(:empty){margin-bottom:7px;color:#ffdbbd;font-size:.85rem}
@@ -679,6 +699,8 @@ const bankUnits={Population:['inhabitants','habitants','habitantes'],Area:'km²'
 // Points d'une réponse = 100 × rareté. Sources affichées après la manche.
 const listLaunchDay='2026-12-01';
 const listSeconds=30;
+// Secondes gagnées selon la rareté de la réponse trouvée (index = rareté de 1 à 5).
+const listBonusSeconds=[0,0,0,1,2,3];
 const L=(cat,q,source,answers)=>({cat,q,source,answers});
 const westGermany=['West Germany','Allemagne de l’Ouest','RFA','Alemania Occidental','RFA'];
 const listDays=[
@@ -1480,7 +1502,7 @@ const rating = rank => ratings.find(tier => rank <= tier.through).label;
 function rules(){
  if(dailyEdition(apiDay(new Date()))==='list'){
   const rows=[1,2,3,4,5].map(n=>'<tr><td>'+stars(n).replace('class="stars"','class="stars" style="--chip:'+rarityColors[n]+'"')+' <span>'+rarityNames[n]+'</span></td><td>'+n*100+'</td></tr>').join('');
-  screen('How to play','<p class="rules-promise">Name as many as you can. The answers everyone forgets are worth more.</p><p>Each question hides a list. You have 30 seconds: type one answer at a time and press Enter. Typos, accents and translations are accepted.</p><table><thead><tr><th>Rarity</th><th>Points</th></tr></thead><tbody>'+rows+'</tbody></table><p>The bigger the share of points you find, the less your hiker slides. Find the whole list to score UNIQUE.</p>');
+  screen('How to play','<p class="rules-promise">Name as many as you can. The answers everyone forgets are worth more.</p><p>Each question hides a list. You have 30 seconds: type one answer at a time and press Enter. Typos, accents and translations are accepted.</p><p>Rare answers win you extra seconds: +1 s, +2 s or +3 s depending on their rarity.</p><table><thead><tr><th>Rarity</th><th>Points</th></tr></thead><tbody>'+rows+'</tbody></table><p>The bigger the share of points you find, the less your hiker slides. Find the whole list to score UNIQUE.</p>');
   document.body.dataset.view='menu';button('Main menu',home);return;
  }
  const rows=ratings.map((tier,i)=>'<tr><td><span class="tier-swatch" style="--tile:'+tierColors[i]+'"></span>'+tier.label+'</td><td>'+signedPoints(pts(estimateTiers[i][1]))+'</td></tr>').join('');
@@ -1631,17 +1653,31 @@ function askList(round){
  screen(q[1],'<p class="question-meta">'+(replay?'Practice · ':'')+'Question '+(results.length+1)+' / 5 · '+cat+'</p><div class="answer-dock list-dock"><div class="found-board"><div class="found-head"><span class="found-count"><strong>0</strong> <span>found</span></span><span class="found-streak" aria-hidden="true"></span><span class="found-score"><strong>0</strong> pts</span></div><ul class="found-list" aria-label="Answers found"></ul></div><div id="feedback" aria-live="polite"></div><div class="answer-form"><div id="round-timer" role="timer" aria-label="Time remaining">'+listSeconds+'s</div><div class="answer-field"><label class="sr-only" for="guess">Your answer</label><input id="guess" type="text" maxlength="100" autocomplete="off" placeholder="Type an answer…"><span class="time-bar" aria-hidden="true"></span></div><button type="button" class="primary" id="submit-answer">Add</button></div><div class="dock-tools"></div></div>');
  document.body.dataset.view='question';
  showProgress(results.length);
- const deadline=performance.now()+listSeconds*1000;
+ let deadline=performance.now()+listSeconds*1000,shownSeconds=listSeconds;
  const timer=app.querySelector('#round-timer'),bar=app.querySelector('.time-bar'),dock=app.querySelector('.answer-dock');
  const input=app.querySelector('#guess'),feedback=app.querySelector('#feedback'),list=app.querySelector('.found-list');
  const countEl=app.querySelector('.found-count'),scoreEl=app.querySelector('.found-score'),streakEl=app.querySelector('.found-streak');
  const finish=timedOut=>{if(ended||view!==viewId)return;ended=true;finishList(round,[...found],timedOut)};
- roundClock=setInterval(()=>{
-  const remaining=Math.max(0,deadline-performance.now());
-  timer.textContent=Math.ceil(remaining/1000)+'s';timer.classList.toggle('urgent',remaining<=5000);
-  bar.style.transform='scaleX('+remaining/(listSeconds*1000)+')';
-  if(!remaining)finish(true);
- },50);
+ // Un nœud texte à part : le « +2s » qui s'envole reste dans le chrono pendant qu'il défile.
+ const clockText=document.createTextNode('');timer.replaceChildren(clockText);
+ const paintClock=()=>{
+  const remaining=Math.max(0,deadline-performance.now()),seconds=Math.ceil(remaining/1000),share=Math.min(1,remaining/(listSeconds*1000));
+  clockText.data=seconds+'s';
+  bar.style.transform='scaleX('+share+')';
+  // Vert à pleine barre, jaune à mi-course, rouge à la fin.
+  dock.style.setProperty('--clock','hsl('+Math.round(130*share)+' 75% '+(62-8*(1-share))+'%)');
+  dock.dataset.urgency=remaining>15000?'calm':remaining>10000?'warm':remaining>5000?'hot':'panic';
+  if(seconds<shownSeconds&&seconds<=5&&seconds>0){retrigger(timer,'tick');playCue([seconds<=2?988:784])}
+  shownSeconds=seconds;
+  return remaining;
+ };
+ paintClock();
+ roundClock=setInterval(()=>{if(!paintClock())finish(true)},50);
+ const addTime=bonus=>{
+  deadline+=bonus*1000;shownSeconds=Infinity;paintClock();
+  retrigger(timer,'bonus');retrigger(bar,'bonus');
+  const pop=document.createElement('b');pop.className='time-bonus';pop.textContent='+'+bonus+'s';timer.append(pop);setTimeout(()=>pop.remove(),1200);
+ };
  input.focus();input.oninput=()=>{feedback.replaceChildren();delete feedback.dataset.kind};
  const say=(text,kind)=>{feedback.textContent=text;feedback.dataset.kind=kind;retrigger(input,'nope');input.select()};
  const accept=answer=>{
@@ -1656,6 +1692,7 @@ function askList(round){
   juiceAt(input,answer.rarity,'+'+gain);
   mountain.cheer(answer.rarity);
   playCue([523,659,784,988,1175].slice(0,answer.rarity+1).map(n=>n*Math.pow(2,Math.min(streak-1,7)/12)));
+  if(listBonusSeconds[answer.rarity])addTime(listBonusSeconds[answer.rarity]);
   input.value='';input.focus();
   if(found.length===round.list.length)setTimeout(()=>finish(false),700);
  };
@@ -1993,6 +2030,7 @@ Practice complete. Only your first Daily Challenge counts in the daily compariso
   ['Rarity','Rareté','Rareza'],['Estimate edition','Édition estimation','Edición de estimación'],
   ['Name as many as you can. The answers everyone forgets are worth more.','Cites-en le plus possible. Les réponses que tout le monde oublie valent plus.','Nombra todas las que puedas. Las respuestas que todos olvidan valen más.'],
   ['Each question hides a list. You have 30 seconds: type one answer at a time and press Enter. Typos, accents and translations are accepted.','Chaque question cache une liste. Tu as 30 secondes : tape une réponse à la fois et appuie sur Entrée. Les fautes de frappe, les accents et les traductions sont acceptés.','Cada pregunta esconde una lista. Tienes 30 segundos: escribe una respuesta cada vez y pulsa Intro. Se aceptan erratas, acentos y traducciones.'],
+  ['Rare answers win you extra seconds: +1 s, +2 s or +3 s depending on their rarity.','Les réponses rares te font gagner du temps : +1 s, +2 s ou +3 s selon leur rareté.','Las respuestas raras te dan segundos extra: +1 s, +2 s o +3 s según su rareza.'],
   ['The bigger the share of points you find, the less your hiker slides. Find the whole list to score UNIQUE.','Plus tu trouves de points, moins ton randonneur glisse. Trouve toute la liste pour décrocher UNIQUE.','Cuantos más puntos encuentres, menos resbala tu excursionista. Encuentra toda la lista para conseguir ÚNICO.']].forEach(add);
  // Nouvelle banque : questions, anecdotes, noms de classement et libellés (anglais, français, espagnol).
  for(const day of dailyQuestions)for(const item of day){add(item.q);add(item.f)}
